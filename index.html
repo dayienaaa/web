@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow by Naima - Toko Kosmetik Premium</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #fff5f7 0%, #fce4ec 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1, #ff9aa2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff69b4;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fad0c4 100%);
+            padding: 140px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1);
+            color: white;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 15px 40px rgba(255,105,180,0.4);
+            transition: all 0.4s;
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(255,105,180,0.5);
+        }
+
+        /* Brands Section */
+        .brands-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .brand-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,248,250,0.8) 100%);
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .brand-card:hover::before {
+            left: 100%;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #ff69b4;
+            box-shadow: 0 30px 80px rgba(255,105,180,0.2);
+        }
+
+        .brand-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .brand-card:hover .brand-logo {
+            transform: scale(1.1);
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .brand-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .brand-link {
+            display: inline-block;
+            color: #ff69b4;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 30px;
+            border: 2px solid #ff69b4;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+
+        .brand-link:hover {
+            background: #ff69b4;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #ff69b4;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 100px 0;
+            color: white;
+            position: relative;
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-content h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+            padding: 1rem 0;
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            margin-right: 1.5rem;
+            width: 40px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .brands-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+            <img src="logo.jpeg" alt="logo">
+            <span>Glow by Naima</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#brands">Brand</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+    <head>
+    <style>
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo img {
+            width: 60px;
+            height: auto;
+        }
+
+        .logo span {
+            color: orange;
+            font-weight: bold;
+            font-size: 30px;
+        }
+
+        nav.container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Glow by Naima</h1>
+                <p>Temukan koleksi skincare & makeup terbaik dari brand terpercaya dengan harga terjangkau dan kualitas premium</p>
+                <a href="#brands" class="cta-button">Jelajahi Brand Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section id="brands" class="brands-section">
+        <div class="container">
+            <h2 class="section-title">Brand Koleksi Kami</h2>
+            
+            <div class="brands-grid">
+                <div class="brand-card animate">
+                    <div class="brand-logo">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3jfGx4lv8v-QK902PvynqgSDg-y1ZadDigw&s">
+                    </div>
+                    <div class="brand-name">Glad2Glow</div>
+                    <div class="brand-description">Skincare viral dengan formula brightening dan moisturizing terbaik untuk kulit glowing sehat</div>
+                    <a href="https://glad2glow.com" target="_blank" class="brand-link">Kunjungi Situs <i class="fas fa-external-link-alt ml-2"></i></a>
+                </div>
+
+                <div class="brand-card animate">
+                    <div class="brand-logo">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEwGdG62Dt1IYiksWq3sLhPsaBKrw4lwmSw&s" alt="Wardah" onerror="this.src='https://via.placeholder.com/120x120/ff69b4/fff?text=Wardah'">
+                    </div>
+                    <div class="brand-name">Wardah</div>
+                    <div class="brand-description">Halal beauty leader dengan rangkaian lengkap skincare, makeup, dan sun protection</div>
+                    <a href="https://www.wardahbeauty.com/" target="_blank" class="brand-link">Kunjungi Situs <i class="fas fa-external-link-alt ml-2"></i></a>
+                </div>
+
+                <div class="brand-card animate">
+                    <div class="brand-logo">
+                        <img src="data:image/png;base64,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" alt="Pixy" onerror="this.src='https://via.placeholder.com/120x120/ff69b4/fff?text=Pixy'">
+                    </div>
+                    <div class="brand-name">Pixy</div>
+                    <div class="brand-description">Makeup lokal dengan formula ringan dan coverage flawless untuk semua tipe kulit</div>
+                    <a href="https://www.pixy.co.id/" target="_blank" class="brand-link">Kunjungi Situs <i class="fas fa-external-link-alt ml-2"></i></a>
+                </div>
+
+                <div class="brand-card animate">
+                    <div class="brand-logo">
+                        <img src="data:image/jpeg;base64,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">
+                    </div>
+                    <div class="brand-name">Hanasui</div>
+                    <div class="brand-description">Perawatan kecantikan tradisional dengan bahan alami untuk kulit sehat dan cerah</div>
+                    <a href="https://hanasui.id" target="_blank" class="brand-link">Kunjungi Situs <i class="fas fa-external-link-alt ml-2"></i></a>
+                </div>
+
+                <div class="brand-card animate">
+                    <div class="brand-logo">
+                        <img src="data:image/png;base64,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">
+                    </div>
+                    <div class="brand-name">Timephoria</div>
+                    <div class="brand-description">Luxury lip collection dengan pigmentasi tinggi dan staying power luar biasa</div>
+                    <a href="https://us.timephoria.com" target="_blank" class="brand-link">Kunjungi Situs <i class="fas fa-external-link-alt ml-2"></i></a>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <div class="feature-item animate">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="feature-title">Pengiriman Cepat</div>
+                    <p style="color: #666; font-size: 0.95rem;">Gratis ongkir Jabodetabek minimum belanja Rp150rb</p>
+                </div>
+                <div class="feature-item animate">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-title">100% Original</div>
+                    <p style="color: #666; font-size: 0.95rem;">Garansi produk original dari distributor resmi</p>
+                </div>
+                <div class="feature-item animate">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <div class="feature-title">30 Hari Return</div>
+                    <p style="color: #666; font-size: 0.95rem;">Kembali produk dalam kondisi baik dalam 30 hari</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Kontak Kami</h2>
+                <div class="contact-item">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <span>Email: glowbynaima@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram contact-icon"></i>
+                    <span>Instagram: @glow.bynaima</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-tiktok contact-icon"></i>
+                    <span>TikTok: @glow.bynaima</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <span>Summarecon Mall Bekasi, Lantai GF (Ground Floor) Jl. Bulevard Ahmad Yani Blok. M Sentra Summarecon Bekasi, Kel. Marga Mulya, Kec. Bekasi Utara Kota Bekasi, Jawa Barat 17142</span>
+                </div>
+            </div>
+        </div>
